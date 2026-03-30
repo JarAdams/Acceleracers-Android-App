@@ -1,3 +1,4 @@
+import 'dart:math' as math; //calculate roation angles easier
 import 'package:flutter/material.dart';
 
 void main() {
@@ -20,25 +21,27 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage>
-    with SingleTickerProviderStateMixin {
+class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
+  //declaring controllers and animations for the logo and text
   late final AnimationController _controller;
-  late final Animation<Alignment> _alignAnimation;
+  late final AnimationController _textController;
+  late final Animation<double> _riseAnimation;
   late final Animation<double> _fadeAnimation;
+  late final Animation<double> _textRevealAnimation;
 
   @override
   void initState() {
     super.initState();
-
+    //initializing the animation controllers and and making the animations on init
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     );
 
-    _alignAnimation = AlignmentTween(
-      begin: Alignment.center,
-      end: Alignment.topCenter,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    _riseAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOut,
+    );
 
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
@@ -47,72 +50,136 @@ class _HomePageState extends State<HomePage>
       ),
     );
 
+    _textController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    );
+
+    _textRevealAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeOut));
+
     Future.delayed(const Duration(milliseconds: 400), () {
-      if (mounted) _controller.forward();
+      if (mounted) {
+        _controller.forward().then((_) {
+          if (mounted) _textController.forward();
+        });
+      }
     });
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _textController.dispose();
     super.dispose();
   }
+  //disposing controllers after page is closed. I believe this is good practice to prevent memory leaks?
 
   @override
   Widget build(BuildContext context) {
+    const double logoW = 300;
+    const double logoH = 150;
+    const double topPad = 24;
+
     return Scaffold(
       backgroundColor: Colors.grey[900],
-      body: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          return Stack(
-            children: [
-              Align(
-                alignment: _alignAnimation.value,
-                child: Padding(
-                  padding: const EdgeInsets.all(24.0),
-                  child: Image.asset(
-                    'lib/assets/Acceleracers.png',
-                    fit: BoxFit.contain,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final screenW = constraints.maxWidth;
+          final screenH = constraints.maxHeight;
+
+          final centerTop = (screenH - logoH) / 2;
+          final endTop = topPad;
+          final logoLeft = (screenW - logoW) / 2;
+
+          return AnimatedBuilder(
+            animation: Listenable.merge([_controller, _textController]),
+            builder: (context, child) {
+              final currentTop =
+                  centerTop + (endTop - centerTop) * _riseAnimation.value;
+
+              return Stack(
+                children: [
+                  // Logo
+                  Positioned(
+                    top: currentTop,
+                    left: logoLeft,
+                    width: logoW,
+                    height: logoH,
+                    child: Image.asset(
+                      'lib/assets/Acceleracers.png',
+                      fit: BoxFit.contain,
+                    ),
                   ),
-                ),
-              ),
-              Align(
-                alignment: Alignment.center,
-                child: Opacity(
-                  opacity: _fadeAnimation.value,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color.fromARGB(
-                            255,
-                            16,
-                            66,
-                            132,
+
+                  // "daily" text over the logo
+                  Positioned(
+                    top: currentTop,
+                    left: logoLeft,
+                    width: logoW,
+                    height: logoH,
+                    child: Center(
+                      child: Transform.rotate(
+                        angle: -math.pi / 6,
+                        child: ClipRect(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            widthFactor: _textRevealAnimation.value,
+                            child: const Text(
+                              'daily',
+                              style: TextStyle(
+                                fontFamily: 'Adrip',
+                                fontSize: 64,
+                                color: Colors.red,
+                              ),
+                            ),
                           ),
-                          foregroundColor: Colors.white,
-                          minimumSize: const Size(200, 50),
                         ),
-                        child: const Text('Daily Clip'),
                       ),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.grey[700],
-                          foregroundColor: Colors.white,
-                          minimumSize: const Size(200, 50),
-                        ),
-                        child: const Text('Browse All Clips'),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-            ],
+
+                  // Buttons fade in after the logo animation
+                  Align(
+                    alignment: Alignment.center,
+                    child: Opacity(
+                      opacity: _fadeAnimation.value,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color.fromARGB(
+                                255,
+                                16,
+                                66,
+                                132,
+                              ),
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(200, 50),
+                            ),
+                            child: const Text('Daily Clip'),
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.grey[700],
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(200, 50),
+                            ),
+                            child: const Text('Browse All Clips'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           );
         },
       ),
