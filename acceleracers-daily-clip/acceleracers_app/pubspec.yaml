@@ -23,6 +23,8 @@ flutter:
 
   assets:
     - lib/assets/Acceleracers.png
+    - lib/assets/clips.json
+    - lib/assets/clips/
 
   fonts:
     - family: Adrip

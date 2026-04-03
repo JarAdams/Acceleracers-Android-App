@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "World Race Begins",
+    "file": "lib/assets/clips/clip_001.mp4",
+    "duration": 45,
+    "dayOfYear": 1
+  },
+  {
+    "id": 2,
+    "title": "Teku vs Metal Maniacs",
+    "file": "lib/assets/clips/clip_002.mp4",
+    "duration": 30,
+    "dayOfYear": 2
+  },
+  {
+    "id": 3,
+    "title": "Highway 35 Showdown",
+    "file": "lib/assets/clips/clip_003.mp4",
+    "duration": 60,
+    "dayOfYear": 3
+  }
+]
