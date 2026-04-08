@@ -1,6 +1,7 @@
 import 'dart:math' as math; //calculate roation angles easier
 import 'package:flutter/material.dart';
 import 'screens/daily_clip_screen.dart';
+import 'screens/calendar_screen.dart';
 
 void main() async {
   //async and ensureInit because i kept crashing loading the spraypaint.
@@ -67,7 +68,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       if (mounted) {
         _controller.forward().then((_) {
           if (mounted) {
-_textController.forward();
+            _textController.forward();
           }
         });
       }
@@ -177,7 +178,14 @@ _textController.forward();
                           ),
                           const SizedBox(height: 16),
                           ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const CalendarScreen(),
+                                ),
+                              );
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.grey[700],
                               foregroundColor: Colors.white,

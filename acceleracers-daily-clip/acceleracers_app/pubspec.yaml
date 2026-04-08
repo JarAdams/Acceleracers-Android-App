@@ -23,6 +23,7 @@ flutter:
 
   assets:
     - lib/assets/Acceleracers.png
+    - lib/assets/AcceleracersCompilation.gif
     - lib/assets/clips.json
     - lib/assets/clips/
 

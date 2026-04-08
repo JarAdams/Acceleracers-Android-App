@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart'; //video controllerm player, and progress indicator for the daily clip screen
 import '../helper.dart'; //for day as int
+import '../services/storage_service.dart';
 
 class DailyClipScreen extends StatefulWidget {
-  const DailyClipScreen({super.key});
+  // dayOfYear is optional — if not passed it defaults to today
+  final int? dayOfYear;
+  const DailyClipScreen({super.key, this.dayOfYear});
 
   @override
   State<DailyClipScreen> createState() => _DailyClipScreenState();
@@ -30,7 +33,7 @@ class _DailyClipScreenState extends State<DailyClipScreen> {
       );
       final List<dynamic> clips = jsonDecode(jsonString);
 
-      final int today = Helper.getDayOfYear();
+      final int today = widget.dayOfYear ?? Helper.getDayOfYear();
 
       final clip = clips.firstWhere(
         (c) => c['dayOfYear'] == today,
@@ -51,6 +54,8 @@ class _DailyClipScreenState extends State<DailyClipScreen> {
         ..initialize().then((_) {
           setState(() => _isLoading = false);
           _controller!.play();
+          // Record this day as watched in local storage
+          StorageService.markDayWatched(today);
         });
     } catch (e) {
       setState(() {
