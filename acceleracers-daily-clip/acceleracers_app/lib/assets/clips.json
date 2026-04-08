@@ -15,9 +15,30 @@
   },
   {
     "id": 3,
-    "title": "Highway 35 Showdown",
+    "title": "his name is wild",
     "file": "lib/assets/clips/clip_003.mp4",
     "duration": 60,
-    "dayOfYear": 3
+    "dayOfYear": 98
+  },
+  {
+    "id": 4,
+    "title": "Tezla attacked",
+    "file": "lib/assets/clips/clip_004.mp4",
+    "duration": 66,
+    "dayOfYear": 1
+  },
+  {
+    "id": 5,
+    "title": "Teku vs Metal Maniacs",
+    "file": "lib/assets/clips/clip_005.mp4",
+    "duration": 30,
+    "dayOfYear": 2
+  },
+  {
+    "id": 6,
+    "title": "Highway 35 Showdown",
+    "file": "lib/assets/clips/clip_006.mp4",
+    "duration": 60,
+    "dayOfYear": 98
   }
 ]

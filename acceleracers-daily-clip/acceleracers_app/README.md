@@ -10,3 +10,6 @@ Two additional dependencies include:
 -Storage
 -Video player ? idk if this would count
 -Maybe animations.
+
+
+//If i were to make this project again i WOULD not do local storage. these videos are huge.

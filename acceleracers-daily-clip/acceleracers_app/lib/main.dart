@@ -1,7 +1,10 @@
 import 'dart:math' as math; //calculate roation angles easier
 import 'package:flutter/material.dart';
+import 'screens/daily_clip_screen.dart';
 
-void main() {
+void main() async {
+  //async and ensureInit because i kept crashing loading the spraypaint.
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MainApp());
 }
 
@@ -35,7 +38,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     //initializing the animation controllers and and making the animations on init
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: const Duration(milliseconds: 2200),
     );
 
     _riseAnimation = CurvedAnimation(
@@ -60,10 +63,12 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       end: 1.0,
     ).animate(CurvedAnimation(parent: _textController, curve: Curves.easeOut));
 
-    Future.delayed(const Duration(milliseconds: 400), () {
+    Future.delayed(const Duration(milliseconds: 600), () {
       if (mounted) {
         _controller.forward().then((_) {
-          if (mounted) _textController.forward();
+          if (mounted) {
+_textController.forward();
+          }
         });
       }
     });
@@ -150,7 +155,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const DailyClipScreen(),
+                                ),
+                              );
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color.fromARGB(
                                 255,
