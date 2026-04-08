@@ -108,6 +108,17 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
               return Stack(
                 children: [
+                  // GIF background
+                  Positioned.fill(
+                    child: Image.asset(
+                      'lib/assets/AcceleracersCompilation.gif',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  // Dark overlay to grey out the GIF
+                  Positioned.fill(
+                    child: Container(color: Colors.black.withOpacity(0.6)),
+                  ),
                   // Logo
                   Positioned(
                     top: currentTop,
