@@ -4,14 +4,14 @@
     "title": "Tezla attacked",
     "file": "lib/assets/clips/clip_001.mp4",
     "duration": 66,
-    "dayOfYear": 1
+    "dayOfYear": 97
   },
   {
     "id": 2,
     "title": "Ignition Intro",
     "file": "lib/assets/clips/clip_002.mp4",
     "duration": 30,
-    "dayOfYear": 2
+    "dayOfYear": 98
   },
   {
     "id": 3,
@@ -22,23 +22,51 @@
   },
   {
     "id": 4,
-    "title": "Tezla attacked",
+    "title": "Synkro startup",
     "file": "lib/assets/clips/clip_004.mp4",
     "duration": 66,
-    "dayOfYear": 1
+    "dayOfYear": 100
   },
   {
     "id": 5,
-    "title": "Teku vs Metal Maniacs",
+    "title": "RIP tone",
     "file": "lib/assets/clips/clip_005.mp4",
     "duration": 30,
-    "dayOfYear": 2
+    "dayOfYear": 101
   },
   {
     "id": 6,
-    "title": "Highway 35 Showdown",
+    "title": "Battle on the cliffs",
     "file": "lib/assets/clips/clip_006.mp4",
     "duration": 60,
-    "dayOfYear": 98
+    "dayOfYear": 102
+  },
+  {
+    "id": 7,
+    "title": "Ah, I see how it is",
+    "file": "lib/assets/clips/clip_007.mp4",
+    "duration": 60,
+    "dayOfYear": 103
+  },
+  {
+    "id": 8,
+    "title": "Entering the Acceledrome",
+    "file": "lib/assets/clips/clip_008.mp4",
+    "duration": 60,
+    "dayOfYear": 104
+  },
+  {
+    "id": 9,
+    "title": "First realm opens",
+    "file": "lib/assets/clips/clip_009.mp4",
+    "duration": 60,
+    "dayOfYear": 105
+  },
+  {
+    "id": 10,
+    "title": "Entering the Storm Realm",
+    "file": "lib/assets/clips/clip_010.mp4",
+    "duration": 60,
+    "dayOfYear": 106
   }
 ]
