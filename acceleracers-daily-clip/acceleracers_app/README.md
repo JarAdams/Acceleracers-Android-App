@@ -19,10 +19,12 @@ A Flutter app themed around the *Acceleracers* franchise. It serves one video cl
 
 
 main: Home page and entry point
+
 helper Utility: day of year calculation into int
 
 screens:
     -daily clip screen plays the daily clip or clip of passed int
+
     -calander screen is a calander showing watch history
 
 Services: Persistant layer to track watched days.
@@ -42,7 +44,7 @@ I had planned to use provider for my state management but the project was simple
 
 - **video_player** (^2.9.2) - Plays the bundled clip files with playback controls and a scrubbable progress bar.
 - **shared_preferences** (^2.3.4) - Persists which days the user has watched using key-value storage on the device.
-- **provider** (^6.1.2) - State management package included as a dependency but not yet used in the app.
+
 
 
 
