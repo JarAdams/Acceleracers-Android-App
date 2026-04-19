@@ -20,7 +20,7 @@ A Flutter app themed around the *Acceleracers* franchise. It serves one video cl
 
 main: Home page and entry point
 
-helper Utility: day of year calculation into int
+helper: a file for utility methods, day of year calculation into int
 
 screens:
 -daily clip screen plays the daily clip or clip of passed int
@@ -31,7 +31,9 @@ screens:
 Services: Persistant layer to track watched days.
 
 Assets:
-clips.json : bundled asset that lists objects maping day of year video file and title
+
+clips.json : Array of objects used for mapping. 
+
 looks something like this:
 ![alt text](image.png)
 
