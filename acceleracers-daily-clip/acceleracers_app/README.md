@@ -23,9 +23,10 @@ main: Home page and entry point
 helper Utility: day of year calculation into int
 
 screens:
-    -daily clip screen plays the daily clip or clip of passed int
+-daily clip screen plays the daily clip or clip of passed int
 
-    -calander screen is a calander showing watch history
+
+-calander screen is a calander showing watch history
 
 Services: Persistant layer to track watched days.
 
