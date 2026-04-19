@@ -9,7 +9,7 @@ A Flutter app themed around the *Acceleracers* franchise. It serves one video cl
 - **Daily Clip** — automatically selects a clip based on the current day of the year
 - **Browse All Clips** — a scrollable calendar showing all 12 months, with watched days highlighted in red
 - **Watch tracking** — days you've watched are saved locally and persist between sessions
-- **Animated home screen** — logo rises into place with a "daily" text wipe-in animation over a background GIF
+- **Animated home screen** — logo rises into place, buttons fade in, custom GIF background
 
 ---
 
