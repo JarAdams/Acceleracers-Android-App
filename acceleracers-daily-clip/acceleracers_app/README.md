@@ -2,20 +2,7 @@
 
 Project Organization:
 
- lib/
-  ├── main.dart               
-  ├── helper.dart            
-  ├── screens/
-  │   ├── daily_clip_screen.dart   
-  │   └── calendar_screen.dart   
-  └── services/
-      └── storage_service.dart  
- Assets
-    ├── clips.json
-    └── clips
-          ├── clip_001.mp4       
-          ├── clip_002.mp4            
-          └── etc, 
+![alt text](image-1.png)
 
 
 main: Home page and entry point
