@@ -3,7 +3,7 @@
 A Flutter mobile app that surfaces a new Hot Wheels Acceleracers clip every day of the year. Dark Aesthetic and animated homescreen.
 
 ![Home Screen](acceleracers-daily-clip/acceleracers_app/Home%20Screen.gif)
-
+gif is recorded on a chrome android emulator
 ---
 
 ## Features
