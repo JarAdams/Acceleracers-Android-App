@@ -25,14 +25,14 @@
     "title": "Synkro startup",
     "file": "lib/assets/clips/clip_004.mp4",
     "duration": 66,
-    "dayOfYear": 100
+    "dayOfYear": 108
   },
   {
     "id": 5,
     "title": "RIP tone",
     "file": "lib/assets/clips/clip_005.mp4",
     "duration": 30,
-    "dayOfYear": 101
+    "dayOfYear": 109
   },
   {
     "id": 6,
